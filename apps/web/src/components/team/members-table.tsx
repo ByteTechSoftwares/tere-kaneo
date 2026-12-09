@@ -192,14 +192,14 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                 defaultValue: "Member",
               })}
             </TableHead>
-            <TableHead className="text-foreground font-medium">
+            <TableHead className="hidden text-foreground font-medium sm:table-cell">
               {t("team:membersTable.columns.role", { defaultValue: "Role" })}
             </TableHead>
             {/* Anota mount point (ONBOARD-10, D-25) — see @/anota/anota-phone-cell.tsx */}
             <TableHead className="text-foreground font-medium">
               {t("team:membersTable.columns.phone", { defaultValue: "Phone" })}
             </TableHead>
-            <TableHead className="text-foreground font-medium">
+            <TableHead className="hidden text-foreground font-medium md:table-cell">
               {t("team:membersTable.columns.joined", {
                 defaultValue: "Joined",
               })}
@@ -228,7 +228,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                     </Avatar>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium">
+                        <span className="max-w-28 truncate text-sm font-medium sm:max-w-none">
                           {member.user.name}
                         </span>
                         {isSelf ? (
@@ -237,13 +237,19 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                           </span>
                         ) : null}
                       </div>
-                      <div className="truncate text-xs text-muted-foreground">
+                      <div className="max-w-28 truncate text-xs text-muted-foreground sm:max-w-none">
                         {member.user.email}
+                      </div>
+                      {/* Role column is hidden below sm so Phone fits on a phone */}
+                      <div className="text-xs capitalize text-muted-foreground sm:hidden">
+                        {t(`team:roles.${member.role}`, {
+                          defaultValue: capitalize(member.role),
+                        })}
                       </div>
                     </div>
                   </div>
                 </TableCell>
-                <TableCell className="py-3">
+                <TableCell className="hidden py-3 sm:table-cell">
                   {member.role === "owner" ? (
                     <Badge variant="outline" className="gap-1">
                       <ShieldIcon className="size-3" />
@@ -302,7 +308,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                     name={member.user.name ?? member.user.email}
                   />
                 </TableCell>
-                <TableCell className="py-3 text-sm text-muted-foreground tabular-nums">
+                <TableCell className="hidden py-3 text-sm text-muted-foreground tabular-nums md:table-cell">
                   {member.createdAt ? formatDateMedium(member.createdAt) : "–"}
                 </TableCell>
                 <TableCell className="pe-6 py-3 text-right">
@@ -342,7 +348,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium">
+                      <span className="max-w-24 truncate text-sm font-medium sm:max-w-none">
                         {invitation.email}
                       </span>
                       <Badge
@@ -366,7 +372,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                   </div>
                 </div>
               </TableCell>
-              <TableCell className="py-3">
+              <TableCell className="hidden py-3 sm:table-cell">
                 <Badge variant="outline" className="capitalize">
                   {t(`team:roles.${invitation.role}`, {
                     defaultValue: capitalize(invitation.role),
