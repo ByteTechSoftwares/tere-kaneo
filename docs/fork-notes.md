@@ -579,3 +579,11 @@ expected/documented behaviour for this fork's i18n workflow).
 `packages/email/src/templates/anota-shell.tsx` is an Anota fork file (not an upstream edit): it now declares
 `color-scheme: light dark` and carries explicit `prefers-color-scheme: dark` rules so iOS/Apple Mail keeps
 the dark band with the light lockup instead of auto-inverting it.
+
+## Image build: nginx apk pin (branch `fix/nginx-pin`, 2026-12-09)
+
+`Dockerfile.kaneo` pinned `nginx=~1.30.4`. The `node:24.19.0-alpine` base now ships `nginx-1.30.8-r2`
+and no longer offers 1.30.4, so every image build failed (`ERROR: unable to select packages`, run
+48373109331). The pin is now `nginx=~1.30`: patch releases of the 1.30 stable line are accepted, a
+1.31+ jump still fails the build on purpose. One-line edit to an upstream file; drop it when an
+upstream merge brings its own pin forward.
