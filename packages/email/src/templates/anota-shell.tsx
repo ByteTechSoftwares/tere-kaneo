@@ -93,15 +93,20 @@ export function AnotaEmailShell({
   return (
     <Html>
       <Head>
-        <meta name="color-scheme" content="light" />
-        <meta name="supported-color-schemes" content="light" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="supported-color-schemes" content="light dark" />
+        <style>{DARK_MODE_CSS}</style>
       </Head>
       <Preview>{preview}</Preview>
-      <Body style={main}>
+      <Body style={main} className="anota-body">
         <Container style={container}>
-          <Section style={card}>
+          <Section style={card} className="anota-card">
             <Row>
-              <Column align="center" style={dark ? bandCell : lightHeaderCell}>
+              <Column
+                align="center"
+                style={dark ? bandCell : lightHeaderCell}
+                className={dark ? "anota-band" : "anota-header-light"}
+              >
                 {lockupSrc ? (
                   <Img
                     src={lockupSrc}
@@ -145,6 +150,27 @@ export function AnotaEmailShell({
     </Html>
   );
 }
+
+// Declared support for dark mode (color-scheme: light dark) plus explicit
+// rules, so Apple Mail / iOS Mail never auto-invert the band against the
+// lockup. The band stays #141414 and keeps the light lockup in both modes; a
+// light-variant header keeps its white ground (its lockup has dark glyphs);
+// the page and card get explicit dark grounds and light text. !important is
+// required to beat the inline styles every template sets.
+const DARK_MODE_CSS = `
+:root { color-scheme: light dark; supported-color-schemes: light dark; }
+@media (prefers-color-scheme: dark) {
+  .anota-body, .anota-body > table > tbody > tr > td { background-color: #0b0b0b !important; }
+  .anota-card { background-color: #1c1c1c !important; border-color: #2e2e2e !important; box-shadow: none !important; }
+  .anota-band { background-color: #141414 !important; }
+  .anota-header-light { background-color: #ffffff !important; }
+  .anota-card h1 { color: #f5f5f5 !important; }
+  .anota-card p { color: #d4d4d4 !important; }
+  .anota-card a { color: #a3a3a3 !important; }
+  .anota-card a[style*="inline-block"] { color: #141414 !important; background-color: #f5f5f5 !important; }
+  .anota-card hr, .anota-card [style*="border-top"] { border-color: #2e2e2e !important; }
+}
+`;
 
 // Shared styles consumed by every template (same keys upstream's shell
 // exported, so nothing else needs to change). All text blocks are centered.
