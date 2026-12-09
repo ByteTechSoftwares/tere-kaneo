@@ -569,3 +569,13 @@ added (those have full key parity across all 18 locale files). Zero `i18n/*.json
 left with missing phone-related keys: `en-US.json` and `pt-BR.json` hand-translated, the
 other 15 non-English locales seeded via `pnpm i18n:check:fix` (English fallback text,
 expected/documented behaviour for this fork's i18n workflow).
+
+## Visit-day UI fixes (branch `fix/visit-day-ui`)
+
+| File | What changed | Why a direct edit (no seam) |
+|---|---|---|
+| `apps/web/src/components/team/members-table.tsx` | Phone-width layout only: Role and Joined columns get `hidden sm:table-cell` / `hidden md:table-cell` (header and cells, including the pending-invitation Role cell); the member's role is repeated as a `sm:hidden` line under the email; name, email and pending-invite email get `max-w-* truncate sm:max-w-none`. Result: at 390px the Phone column (and the row menu) is on screen without horizontal scrolling. No logic, hook or data change. | The column visibility and truncation classes live on the upstream cells themselves; the shared `ui/table.tsx` was left alone so no other table changes. Re-check on upstream merge: if upstream restyles these cells, re-apply the `hidden`/`max-w` classes. |
+
+`packages/email/src/templates/anota-shell.tsx` is an Anota fork file (not an upstream edit): it now declares
+`color-scheme: light dark` and carries explicit `prefers-color-scheme: dark` rules so iOS/Apple Mail keeps
+the dark band with the light lockup instead of auto-inverting it.
